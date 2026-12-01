@@ -434,6 +434,8 @@
 .i10-newyear-close:hover,.i10-newyear-close:focus{background:#d8edb2;outline:none;}
 .i10-newyear-kicker{margin:8px 0 6px;color:#5b8500;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;}.i10-newyear-dialog h2{margin:0;color:#315600;font-size:28px;font-weight:700;line-height:1.25;}.i10-newyear-discount{margin:14px 0 6px;color:#e15f00;font-size:24px;font-weight:700;line-height:1.25;}.i10-newyear-detail{margin:0 0 21px;color:#43513b;font-size:15px;}.i10-newyear-cta{display:block;width:100%;padding:13px 16px;border-radius:9px;background:#5e9f00;color:#fff!important;font-weight:700;text-decoration:none;box-shadow:0 5px 12px rgba(65,112,0,.25);transition:transform .2s,background .2s;}.i10-newyear-cta:hover,.i10-newyear-cta:focus{background:#467a00;transform:translateY(-1px);text-decoration:none;}.i10-newyear-note{margin:12px 0 0;color:#66725e;font-size:12px;}
 @keyframes i10OfferFade{from{opacity:0}to{opacity:1}}
+.i10-price-sale{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}.i10-price-promo{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:linear-gradient(135deg,#ff4949,#d71920);color:#fff;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:0 3px 8px rgba(205,26,34,.25);animation:i10PricePromoPulse 2s ease-in-out infinite;}.i10-price-promo .fa{font-size:13px;}@keyframes i10PricePromoPulse{50%{transform:scale(1.035);box-shadow:0 4px 12px rgba(205,26,34,.42);}}@media (prefers-reduced-motion:reduce){.i10-price-promo{animation:none;}}
+.product-card .i10-card-price-promo{font-size:10px;padding:3px 6px;gap:3px;}.product-card .i10-card-price-promo .fa{font-size:10px;}
 
 @media (max-width: 768px) {
     .i10-lightbox-nav {

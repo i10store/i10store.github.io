@@ -844,6 +844,7 @@ async function renderProductGrid() {
                   }
                 }
                 
+                const cardPromotionBadge = isSold(p) ? "" : `<span class="i10-price-promo i10-card-price-promo"><i class="fa fa-tags" aria-hidden="true"></i> Giảm thêm 500.000đ</span>`;
                 let config = [];
                 const getSpecValue = (value, field) => {
                     if (!value) return null;
@@ -882,7 +883,7 @@ async function renderProductGrid() {
                           <h4 style="font-size:16px;font-weight:700;margin:0 0 6px 0;color:#2c3e50;min-height:42px;line-height:1.3;overflow:hidden;">${title}</h4>
                           <div style="font-size:13px;color:#666;">${config.join(" • ")}</div>
                         </div>
-                         <div class="price-container" style="${priceStyle}margin-top:8px;font-size:16px">${priceText}</div>
+                         <div class="price-container i10-price-sale" style="${priceStyle}margin-top:8px;font-size:16px"><span>${priceText}</span>${cardPromotionBadge}</div>
                          <button class="buy-now-btn" data-json="${jsonData}" data-title="${escapeAttr(title)}" style="${cardCtaStyle}" onmouseover="this.style.backgroundColor='#096B00';" onmouseout="this.style.backgroundColor='${THEME}'">${cardCtaText}</button>
                       </div>
                     </div>
@@ -1304,6 +1305,8 @@ function openProductPopup(encoded, slug) {
           }
         }
 
+        const isUnavailable = product["T.THÁI"] && product["T.THÁI"].toLowerCase().includes("đã bán");
+        const promotionBadge = isUnavailable ? "" : `<span class="i10-price-promo" role="note"><i class="fa fa-tags" aria-hidden="true"></i> Giảm thêm 500.000đ</span>`;
         const googlePhotoLink = product["Photos"] || product["google photo"] || product["Google Photos"] || "";
         const hasNoImage = !product.images || product.images.length === 0;
         
@@ -1325,7 +1328,7 @@ const rows = [
   ["GPU", product["GPU_Detail"] || product["GPU"] || "Onboard"],
   ["Phân loại", product["Phân loại"] || "Laptop"],
   ["Trạng thái", product["T.THÁI"] || "Đang bán"],
-  ["Giá bán", `<b style="color:${priceColor};font-size:17px;font-weight:800;">${priceText}</b>`],
+  ["Giá bán", `<div class="i10-price-sale"><b style="color:${priceColor};font-size:17px;font-weight:800;">${priceText}</b>${promotionBadge}</div>`],
   ["Ghi chú", product["NOTE"] || "Không có"]
 ];
         rows.forEach((r, i) => {
