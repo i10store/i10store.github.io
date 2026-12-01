@@ -420,6 +420,21 @@
     right: 20px;
 }
 
+/* Accessible navigation, clearer store message and the 2027 offer dialog. */
+.brand-name{flex-basis:65%;margin-right:5px;color:#fff;font-size:22px;font-weight:700;line-height:1.1;text-align:center;letter-spacing:.04em;}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100001;background:#fff;color:#315600;padding:10px 14px;border-radius:0 0 8px 8px;font-weight:700;transition:top .2s;}
+.skip-link:focus{top:0;outline:3px solid #1e4a00;}
+.store-intro{margin:0 0 14px;padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,#fff 0%,#f0fadf 100%);box-shadow:var(--shadow-light);}
+.store-intro h1{margin:0 0 6px;color:#315600;font-size:22px;font-weight:700;line-height:1.35;}
+.store-intro p{margin:0;color:#415238;font-size:14px;}
+.i10-newyear-overlay{position:fixed;inset:0;z-index:110000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(16,31,7,.68);backdrop-filter:blur(4px);animation:i10OfferFade .28s ease;}
+.i10-newyear-dialog{position:relative;width:min(100%,440px);padding:34px 28px 27px;overflow:hidden;border:1px solid rgba(255,255,255,.75);border-radius:22px;background:linear-gradient(145deg,#fcfff5,#e5f8bd);box-shadow:0 22px 60px rgba(0,0,0,.3);text-align:center;}
+.i10-newyear-dialog:before{content:'✦  ✦  ✦';position:absolute;top:8px;left:0;width:100%;color:#e4a800;font-size:18px;letter-spacing:18px;}
+.i10-newyear-close{position:absolute;right:11px;top:9px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#405235;font-size:27px;line-height:1;cursor:pointer;}
+.i10-newyear-close:hover,.i10-newyear-close:focus{background:#d8edb2;outline:none;}
+.i10-newyear-kicker{margin:8px 0 6px;color:#5b8500;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;}.i10-newyear-dialog h2{margin:0;color:#315600;font-size:28px;font-weight:700;line-height:1.25;}.i10-newyear-discount{margin:14px 0 6px;color:#e15f00;font-size:24px;font-weight:700;line-height:1.25;}.i10-newyear-detail{margin:0 0 21px;color:#43513b;font-size:15px;}.i10-newyear-cta{display:block;width:100%;padding:13px 16px;border-radius:9px;background:#5e9f00;color:#fff!important;font-weight:700;text-decoration:none;box-shadow:0 5px 12px rgba(65,112,0,.25);transition:transform .2s,background .2s;}.i10-newyear-cta:hover,.i10-newyear-cta:focus{background:#467a00;transform:translateY(-1px);text-decoration:none;}.i10-newyear-note{margin:12px 0 0;color:#66725e;font-size:12px;}
+@keyframes i10OfferFade{from{opacity:0}to{opacity:1}}
+
 @media (max-width: 768px) {
     .i10-lightbox-nav {
         /* Vẫn giữ kích thước vừa phải trên mobile */
@@ -430,4 +445,5 @@
     .i10-lightbox-nav.prev { left: 10px; }
     .i10-lightbox-nav.next { right: 10px; }
 }
+@media (max-width:480px){.brand-name{font-size:19px;}.store-intro{padding:14px;}.store-intro h1{font-size:19px;}.i10-newyear-dialog{padding:31px 20px 22px;}.i10-newyear-dialog h2{font-size:24px;}.i10-newyear-discount{font-size:21px;}}
 

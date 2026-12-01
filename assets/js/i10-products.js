@@ -1178,6 +1178,13 @@ function openProductPopup(encoded, slug) {
     try {
         const product = JSON.parse(decodeURIComponent(encoded));
         updateMetaTags(product);
+        let canonical = document.querySelector('link[rel="canonical"]');
+        if (!canonical) {
+            canonical = document.createElement('link');
+            canonical.rel = 'canonical';
+            document.head.appendChild(canonical);
+        }
+        canonical.href = `https://i10store.com${window.location.pathname}`;
         const titleText = `${product["Brand"] || ""} ${product["Model"] || ""} \u00A0  [${product["ID"] || ""}]`.trim() || (product["Name"] || "Sản phẩm");
 
         document.title = `${titleText} ${SITE_TITLE_SUFFIX}`; 
@@ -1995,6 +2002,8 @@ window.addEventListener('popstate', (event) => {
             overlay.remove(); 
             document.body.style.overflow = 'auto';
             document.title = SITE_TITLE_HOME;
+            const canonical = document.querySelector('link[rel="canonical"]');
+            if (canonical) canonical.href = 'https://i10store.com/';
             const metaDesc = document.querySelector('meta[name="description"]');
             if (metaDesc) {
                 metaDesc.setAttribute('content', SITE_META_DESC_HOME);

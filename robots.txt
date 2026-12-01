@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /internal.html
+Disallow: /hoadon.html
+Disallow: /giaohang.html
+Disallow: /baogia.html
+Disallow: /hopdongmuaban.html
+Disallow: /intem.html
+
+Sitemap: https://i10store.com/sitemap.xml
