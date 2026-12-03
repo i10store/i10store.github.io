@@ -456,3 +456,15 @@
 #footer .footer-bottom .module-body{max-width:330px;margin:0 auto;}
 @media (max-width:767px){#footer .footer-bottom [class*="col-"]{width:100%;}#footer .footer-bottom .module-body{max-width:360px;}}
 
+/* Cream notebook grid: 42px squares with seven 6px horizontal intervals. */
+body{
+  background-color:#fffdf7;
+  background-image:
+    linear-gradient(to right,rgba(91,127,116,.22) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(91,127,116,.22) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(113,150,138,.12) 1px,transparent 1px);
+  background-size:42px 42px,42px 42px,100% 6px;
+  background-position:center center;
+  background-attachment:fixed;
+}
+
