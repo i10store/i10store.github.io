@@ -13,8 +13,7 @@
         '<button class="i10-newyear-close" type="button" aria-label="Đóng thông báo">×</button>' +
         '<p class="i10-newyear-kicker">Ưu đãi đầu năm</p>' +
         '<h2 id="i10-newyear-title">Chúc mừng năm mới 2027</h2>' +
-        '<p class="i10-newyear-discount">Giảm trực tiếp 500.000đ</p>' +
-        '<p class="i10-newyear-detail" id="i10-newyear-detail">Áp dụng cho tất cả sản phẩm tại i10 Store.</p>' +
+        '<p class="i10-newyear-discount">Giảm giá lên đến 800.000đ</p>' +
         '<a class="i10-newyear-cta" href="#i10-product">Xem sản phẩm ưu đãi</a>' +
         '<p class="i10-newyear-note">Liên hệ i10 Store để được tư vấn nhanh.</p>' +
       '</section>';
