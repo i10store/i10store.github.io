@@ -595,6 +595,54 @@
   .screen-controls button:hover {
     background-color: #fff;
   }
+
+  /* Laptop-style keyboard deck */
+  .keyboard-layout {
+    position: relative;
+    overflow-x: auto;
+    padding: 18px 16px 22px;
+    background: linear-gradient(145deg, #4a4d50 0%, #1b1d1f 46%, #0e0f10 100%);
+    border: 1px solid #090a0a;
+    border-radius: 11px 11px 16px 16px;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.22), inset 0 -2px 4px rgba(0,0,0,.75), 0 12px 24px rgba(0,0,0,.28);
+  }
+  .keyboard-layout::before { content: ''; position: absolute; top: 6px; left: 50%; width: 64px; height: 3px; transform: translateX(-50%); border-radius: 99px; background: rgba(255,255,255,.18); }
+  .keyboard-row { min-width: 820px; gap: 5px; margin-bottom: 5px; }
+  .key-button {
+    height: 36px;
+    min-width: 40px;
+    padding: 4px 5px;
+    color: #f3f3f3;
+    background: linear-gradient(180deg, #4e5357 0%, #24272a 76%, #1a1c1e 100%);
+    border: 1px solid #111315;
+    border-top-color: #6d7377;
+    border-radius: 5px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 2px 1px rgba(0,0,0,.9);
+    text-shadow: 0 1px 1px #000;
+  }
+  .key-button:hover { background: linear-gradient(180deg, #656b70, #303438); transform: translateY(-1px); }
+  .key-button:active, .key-button.pressed, .key-button.active { background: linear-gradient(180deg, #8bcf00, #578b00); border-color: #315300; color: #fff; }
+  .key-button[data-key="f"], .key-button[data-key="j"] { box-shadow: inset 0 1px 0 rgba(255,255,255,.13), inset 0 -3px 0 #72787d, 0 2px 1px rgba(0,0,0,.9); }
+  .key-button[data-key="g"] { position: relative; }
+  .key-button[data-key="g"]::after { content: ''; position: absolute; width: 9px; height: 9px; right: -8px; bottom: -6px; z-index: 2; border-radius: 50%; background: #db222a; border: 1px solid #791116; box-shadow: 0 1px 2px rgba(0,0,0,.8); }
+  .keyboard-spacer { width: 18px; }
+
+  .info-tools-section { margin-top: 22px; padding-top: 18px; border-top: 2px solid #dceabd; }
+  .info-tools-section h3 { margin: 0 0 5px; color: #4f7000; font-size: 18px; }
+  .info-tools-section > p { margin: 0 0 14px; color: #5b625a; font-size: 13px; }
+  .system-check-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .system-check-card { padding: 14px; border: 1px solid #dce8c1; border-radius: 10px; background: #fbfef5; }
+  .system-check-card h4 { margin: 0 0 6px; color: #3f5b00; font-size: 15px; }
+  .system-check-card p { min-height: 38px; margin: 0 0 10px; color: #5d625b; font-size: 12px; line-height: 1.45; }
+  .system-check-card button { width: 100%; border: 0; border-radius: 7px; padding: 8px; background: #76b500; color: #fff; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .system-check-card button:hover { background: #5f8f00; }
+  .system-command { display: none; margin: 13px 0 0; padding: 12px; overflow-x: auto; border: 1px solid #cbdca4; border-radius: 8px; background: #1e2420; color: #dfffa6; font: 12px/1.5 Consolas, monospace; white-space: pre-wrap; }
+  .system-command.visible { display: block; }
+  .system-command-actions { display: none; gap: 8px; margin-top: 8px; }
+  .system-command-actions.visible { display: flex; }
+  .system-command-actions button { border: 0; border-radius: 6px; padding: 7px 10px; background: #344e00; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .system-command-actions span { align-self: center; color: #5c6d43; font-size: 12px; }
+  @media (max-width: 768px) { .keyboard-row { min-width: 760px; } .keyboard-layout { padding: 16px 12px 20px; } .keyboard-row { flex-wrap: nowrap; } .system-check-grid { grid-template-columns: 1fr; } }
 </style>
 
 
@@ -962,6 +1010,32 @@
         </div>
 
       </div>
+
+      <section class="info-tools-section" aria-labelledby="system-check-title">
+        <h3 id="system-check-title"><i class="fa fa-laptop"></i> Kiểm tra thông tin</h3>
+        <div class="system-check-grid">
+          <article class="system-check-card">
+            <h4><i class="fa fa-battery-three-quarters"></i> Kiểm tra pin</h4>
+            <p>Tạo báo cáo pin Windows gồm dung lượng thiết kế, dung lượng hiện tại và lịch sử sử dụng.</p>
+            <button type="button" onclick="showSystemCheck('battery')">Xem lệnh kiểm tra pin</button>
+          </article>
+          <article class="system-check-card">
+            <h4><i class="fa fa-barcode"></i> Xem serial</h4>
+            <p>Hiển thị số serial BIOS của máy.</p>
+            <button type="button" onclick="showSystemCheck('serial')">Xem lệnh kiểm tra serial</button>
+          </article>
+          <article class="system-check-card">
+            <h4><i class="fa fa-hdd-o"></i> Sức khỏe ổ cứng</h4>
+            <p>Xem trạng thái sức khỏe và vận hành của ổ SSD/HDD được Windows nhận diện.</p>
+            <button type="button" onclick="showSystemCheck('disk')">Xem lệnh kiểm tra ổ cứng</button>
+          </article>
+        </div>
+        <pre id="systemCommand" class="system-command" aria-live="polite"></pre>
+        <div id="systemCommandActions" class="system-command-actions">
+          <button type="button" onclick="copySystemCommand()"><i class="fa fa-copy"></i> Sao chép lệnh</button>
+          <span id="systemCommandHint">Mở PowerShell, dán lệnh rồi nhấn Enter.</span>
+        </div>
+      </section>
     </div>
   </div>
 </div>
@@ -983,6 +1057,40 @@
 <script>
 // ========== MODULE SWITCHING ==========
 let currentModule = 'keyboard';
+
+const systemCheckCommands = {
+  battery: 'powercfg /batteryreport /output "$env:USERPROFILE\\Desktop\\battery-report.html"',
+  serial: 'Get-CimInstance -ClassName Win32_BIOS | Select-Object -ExpandProperty SerialNumber',
+  disk: 'Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, OperationalStatus, @{Name="Size(GB)";Expression={[math]::Round($_.Size / 1GB, 2)}} | Format-Table -AutoSize'
+};
+
+function showSystemCheck(type) {
+  const command = systemCheckCommands[type];
+  const commandEl = document.getElementById('systemCommand');
+  const actionsEl = document.getElementById('systemCommandActions');
+  if (!command || !commandEl || !actionsEl) return;
+  commandEl.textContent = command;
+  commandEl.classList.add('visible');
+  actionsEl.classList.add('visible');
+}
+
+async function copySystemCommand() {
+  const commandEl = document.getElementById('systemCommand');
+  const hintEl = document.getElementById('systemCommandHint');
+  if (!commandEl || !commandEl.textContent) return;
+  try {
+    await navigator.clipboard.writeText(commandEl.textContent);
+    if (hintEl) hintEl.textContent = 'Đã sao chép. Mở PowerShell, dán lệnh rồi nhấn Enter.';
+  } catch (error) {
+    const textarea = document.createElement('textarea');
+    textarea.value = commandEl.textContent;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    textarea.remove();
+    if (hintEl) hintEl.textContent = 'Đã sao chép lệnh.';
+  }
+}
 
 function switchModule(module, event) {
   document.querySelectorAll('.test-module').forEach(el => el.classList.remove('active'));
