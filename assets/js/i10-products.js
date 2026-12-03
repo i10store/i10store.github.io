@@ -1371,10 +1371,10 @@ const rows = [
         
         const messengerBtn = document.createElement("a");
         messengerBtn.className = "btn btn-primary";
-        messengerBtn.href = "https://www.fb.com/quanghieu29492";
+        messengerBtn.href = "https://www.facebook.com/quanghieu29492/";
         messengerBtn.target = "_blank";
         messengerBtn.rel = "noopener noreferrer";
-        messengerBtn.innerHTML = `<i class="fa fa-facebook-official"></i> Chat Messenger`;
+        messengerBtn.innerHTML = `<i class="fa fa-facebook-official"></i> Messenger`;
         messengerBtn.style.cssText = `background:#0084ff;color:#fff;font-weight:700;padding:8px 15px;font-size:13px;border-radius:8px;flex:1;border:none;min-width:110px;`;
         actions.appendChild(messengerBtn);
 
