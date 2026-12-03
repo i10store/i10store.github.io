@@ -90,6 +90,18 @@ function isDepositedProduct(product) {
   return status === "đã nhận cọc";
 }
 
+function getProductDiscountLabel(product) {
+  const rawDiscount = product && product["Discount"];
+  if (rawDiscount === undefined || rawDiscount === null || rawDiscount === "") return "";
+
+  const amount = typeof rawDiscount === "number"
+    ? rawDiscount
+    : Number(String(rawDiscount).replace(/[^\d]/g, ""));
+  if (!Number.isFinite(amount) || amount <= 0) return "";
+
+  return `Giảm thêm ${Math.round(amount).toLocaleString("vi-VN")}đ`;
+}
+
 function getProductComparablePriceValue(product) {
   if (!product || typeof product !== "object") return null;
   const exactPrice = parseFloat(product["Price"]);
@@ -844,7 +856,8 @@ async function renderProductGrid() {
                   }
                 }
                 
-                const cardPromotionBadge = isSold(p) ? "" : `<span class="i10-price-promo i10-card-price-promo"><i class="fa fa-tags" aria-hidden="true"></i> Giảm thêm 500.000đ</span>`;
+                const cardDiscountLabel = getProductDiscountLabel(p);
+                const cardPromotionBadge = isSold(p) || !cardDiscountLabel ? "" : `<span class="i10-price-promo i10-card-price-promo"><i class="fa fa-tags" aria-hidden="true"></i> ${cardDiscountLabel}</span>`;
                 let config = [];
                 const getSpecValue = (value, field) => {
                     if (!value) return null;
@@ -868,10 +881,9 @@ async function renderProductGrid() {
                 
                 const jsonData = encodeURIComponent(JSON.stringify(p));
                 const isDeposited = isDepositedProduct(p);
-                const cardCtaText = isDeposited ? "Đã nhận cọc" : (isSold(p) ? "Liên hệ" : "Gửi yêu cầu");
-                const cardCtaStyle = isDeposited
-                  ? `width:100%;margin-top:10px;padding:3px 12px;background:${THEME};color:#000000;border:none;border-radius:6px;font-weight:700;cursor:pointer;font-size:14px;`
-                  : `width:100%;margin-top:10px;padding:3px 12px;background:${THEME};color:#fff;border:none;border-radius:6px;font-weight:600;cursor:pointer;font-size:14px;`;
+                const cardCtaText = isDeposited ? "Đã nhận cọc" : (isSold(p) ? "Đã bán" : "Còn hàng");
+                const cardCtaColor = isDeposited ? "#e69700" : (isSold(p) ? "#7b8580" : THEME);
+                const cardCtaStyle = `width:100%;margin-top:10px;padding:5px 12px;background:${cardCtaColor};color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;font-size:14px;`;
                 return `
                   <div class="col-xs-6 col-sm-6 col-md-4 product-item" style="margin-bottom:22px;">
                     <div class="product-card" data-json="${jsonData}" data-slug="${p.slug}">
@@ -884,7 +896,7 @@ async function renderProductGrid() {
                           <div style="font-size:13px;color:#666;">${config.join(" • ")}</div>
                         </div>
                          <div class="price-container i10-price-sale" style="${priceStyle}margin-top:8px;font-size:16px"><span>${priceText}</span>${cardPromotionBadge}</div>
-                         <button class="buy-now-btn" data-json="${jsonData}" data-title="${escapeAttr(title)}" style="${cardCtaStyle}" onmouseover="this.style.backgroundColor='#096B00';" onmouseout="this.style.backgroundColor='${THEME}'">${cardCtaText}</button>
+                         <button type="button" class="buy-now-btn" aria-label="Xem chi tiết ${escapeAttr(title)}" style="${cardCtaStyle}">${cardCtaText}</button>
                       </div>
                     </div>
                   </div>`;
@@ -894,21 +906,6 @@ gridEl.innerHTML = `<div class="row">${html}</div>`;
              
              document.querySelectorAll("#" + gridEl.id + " .product-card").forEach(card => {
                  card.addEventListener('click', function(e) {
-                     const buyBtn = e.target.closest('.buy-now-btn');
-                     if (buyBtn) {
-                         e.stopPropagation();
-                         const jsonData = buyBtn.getAttribute('data-json');
-                         const titleText = buyBtn.getAttribute('data-title');
-                         try {
-                             const product = JSON.parse(decodeURIComponent(jsonData));
-                             // Create title with ID like in the popup for consistency
-                             const titleWithId = `${product["Brand"] || ""} ${product["Model"] || ""} \u00A0  [${product["ID"] || ""}]`.trim() || (product["Name"] || "Sản phẩm");
-                             openOrderForm(product, titleWithId);
-                         } catch (err) {
-                             console.error('Lỗi mở form đặt hàng:', err);
-                         }
-                         return;
-                     }
                      const jsonData = this.getAttribute('data-json');
                      const slug = this.getAttribute('data-slug');
                      openProductPopup(jsonData, slug);
@@ -1306,7 +1303,8 @@ function openProductPopup(encoded, slug) {
         }
 
         const isUnavailable = product["T.THÁI"] && product["T.THÁI"].toLowerCase().includes("đã bán");
-        const promotionBadge = isUnavailable ? "" : `<span class="i10-price-promo" role="note"><i class="fa fa-tags" aria-hidden="true"></i> Giảm thêm 500.000đ</span>`;
+        const discountLabel = getProductDiscountLabel(product);
+        const promotionBadge = isUnavailable || !discountLabel ? "" : `<span class="i10-price-promo" role="note"><i class="fa fa-tags" aria-hidden="true"></i> ${discountLabel}</span>`;
         const googlePhotoLink = product["Photos"] || product["google photo"] || product["Google Photos"] || "";
         const hasNoImage = !product.images || product.images.length === 0;
         
@@ -1371,14 +1369,14 @@ const rows = [
           <a href="https://zalo.me/0838288000" target="_blank" class="btn btn-primary" style="background:#0068ff;color:#fff;font-weight:700;padding:8px 15px;font-size:13px;border-radius:8px;flex:1;"><i class="fa fa-comment"></i> Chat Zalo</a>
         `;
         
-        const orderBtn = document.createElement("button");
-        orderBtn.className = "btn btn-success";
-        orderBtn.innerHTML = isDepositedProduct(product)
-          ? `<i class="fa fa-comments"></i> Nhận tư vấn`
-          : `<i class="fa fa-shopping-cart"></i> Gửi thông tin`;
-        orderBtn.style.cssText = `background:${THEME};color:#fff;font-weight:700;padding:8px 15px;font-size:13px;border-radius:8px;flex:1;border:none;min-width:110px;`;
-        orderBtn.onclick = () => openOrderForm(product, titleText, overlay);
-        actions.appendChild(orderBtn);
+        const messengerBtn = document.createElement("a");
+        messengerBtn.className = "btn btn-primary";
+        messengerBtn.href = "https://www.fb.com/quanghieu29492";
+        messengerBtn.target = "_blank";
+        messengerBtn.rel = "noopener noreferrer";
+        messengerBtn.innerHTML = `<i class="fa fa-facebook-official"></i> Chat Messenger`;
+        messengerBtn.style.cssText = `background:#0084ff;color:#fff;font-weight:700;padding:8px 15px;font-size:13px;border-radius:8px;flex:1;border:none;min-width:110px;`;
+        actions.appendChild(messengerBtn);
 
         const closeBtn = document.createElement("button");
         closeBtn.innerHTML = "×";

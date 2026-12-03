@@ -449,3 +449,10 @@
 }
 @media (max-width:480px){.brand-name{font-size:19px;}.store-intro{padding:14px;}.store-intro h1{font-size:19px;}.i10-newyear-dialog{padding:31px 20px 22px;}.i10-newyear-dialog h2{font-size:24px;}.i10-newyear-discount{font-size:21px;}}
 
+/* Center the two remaining footer columns after payment details were removed. */
+#footer .footer-bottom .row{display:flex;flex-wrap:wrap;justify-content:center;}
+#footer .footer-bottom [class*="col-"]{float:none;}
+#footer .footer-bottom .module-heading{text-align:center;}
+#footer .footer-bottom .module-body{max-width:330px;margin:0 auto;}
+@media (max-width:767px){#footer .footer-bottom [class*="col-"]{width:100%;}#footer .footer-bottom .module-body{max-width:360px;}}
+
