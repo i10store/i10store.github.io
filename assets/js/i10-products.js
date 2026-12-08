@@ -470,7 +470,7 @@ function renderControls(container, onChange) {
   searchWrap.className = "search-price-container";
   const input = document.createElement('input');
   input.type = "search";
-  input.placeholder = "Tìm theo tên, GPU, máy trạm, văn phòng,...";
+  input.placeholder = "Tìm theo tên, GPU, máy trạm, văn phòng, ...";
   input.className = "main-search-input";
   searchWrap.appendChild(input);
   
@@ -667,7 +667,7 @@ async function renderProductGrid() {
             }
             if (simpleQueryString) {
                 return fullList.filter(p => {
-                    const fields = [p["Brand"] || "", p["Model"] || "", p["Name"] || "", p["RAM"] || "", p["Phân loại"] || "", p["T.THÁI"] || "", p["GPU"] || "", p["ID"] || ""].join(' ').toLowerCase();
+                    const fields = [p["Brand"] || "", p["Model"] || "", p["Name"] || "", p["RAM"] || "", p["Phân loại"] || "", p["T.THÁI"] || "", p["GPU"] || "", p["ID"] || "", p["RESOLUTION"] || ""].join(' ').toLowerCase();
                     return fields.includes(simpleQueryString);
                 });
             }
@@ -781,7 +781,7 @@ async function renderProductGrid() {
 
             if (qstr) {
                 list = list.filter(p => {
-                    const fields = [p["Brand"] || "", p["Model"] || "", p["Name"] || "", p["CPU"] || "", p["RAM"] || "", p["SSD"] || "", p["Phân loại"] || "", p["T.THÁI"] || "", p["GPU"] || "", p["ID"] || ""].join(' ').toLowerCase();
+                    const fields = [p["Brand"] || "", p["Model"] || "", p["Name"] || "", p["CPU"] || "", p["RAM"] || "", p["SSD"] || "", p["Phân loại"] || "", p["T.THÁI"] || "", p["GPU"] || "", p["RESOLUTION"] || "", p["ID"] || ""].join(' ').toLowerCase();
                     return fields.includes(qstr);
                 });
             }

@@ -426,7 +426,7 @@
 .brand-name{flex-basis:65%;margin-right:5px;color:#fff;font-size:22px;font-weight:700;line-height:1.1;text-align:center;letter-spacing:.04em;}
 .skip-link{position:absolute;left:12px;top:-60px;z-index:100001;background:#fff;color:#315600;padding:10px 14px;border-radius:0 0 8px 8px;font-weight:700;transition:top .2s;}
 .skip-link:focus{top:0;outline:3px solid #1e4a00;}
-.store-intro{margin:0 0 14px;padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,#fff 0%,#f0fadf 100%);box-shadow:var(--shadow-light);}
+.store-intro{margin:0 0 14px;padding:16px 18px;border-radius:12px;background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f3f9e8 30%, var(--i10) 100%);;box-shadow:var(--shadow-light);}
 .store-intro h1{margin:0 0 6px;color:#315600;font-size:22px;font-weight:700;line-height:1.35;}
 .store-intro p{margin:0;color:#415238;font-size:14px;}
 .i10-newyear-overlay{position:fixed;inset:0;z-index:110000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(16,31,7,.68);backdrop-filter:blur(4px);animation:i10OfferFade .28s ease;}
