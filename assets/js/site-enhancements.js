@@ -10,12 +10,12 @@
     overlay.setAttribute('role', 'presentation');
     overlay.innerHTML =
       '<section class="i10-newyear-dialog" role="dialog" aria-modal="true" aria-labelledby="i10-newyear-title" aria-describedby="i10-newyear-detail">' +
-        '<button class="i10-newyear-close" type="button" aria-label="Đóng thông báo">×</button>' +
-        '<p class="i10-newyear-kicker">Ưu đãi đầu năm</p>' +
-        '<h2 id="i10-newyear-title">Chúc mừng năm mới 2027</h2>' +
-        '<p class="i10-newyear-discount">Giảm giá lên đến 800.000đ</p>' +
-        '<a class="i10-newyear-cta" href="#i10-product">Xem sản phẩm ưu đãi</a>' +
-        '<p class="i10-newyear-note">Liên hệ i10 Store để được tư vấn nhanh.</p>' +
+      '<button class="i10-newyear-close" type="button" aria-label="Đóng thông báo">×</button>' +
+      '<p class="i10-newyear-kicker">Ưu đãi đầu năm</p>' +
+      '<h2 id="i10-newyear-title">Chúc mừng năm mới 2027</h2>' +
+      '<p class="i10-newyear-discount">Giảm giá lên đến 800.000đ</p>' +
+      '<a class="i10-newyear-cta" href="#i10-product">Xem sản phẩm ưu đãi</a>' +
+      '<p class="i10-newyear-note">Liên hệ i10 Store để được tư vấn nhanh.</p>' +
       '</section>';
 
     function closeOffer() {
@@ -134,7 +134,7 @@
     function renderFrame() {
       if (!active) return;
 
-      if (!dragging) {
+      if (!dragging && !paused) {
         rotX += velX;
         rotY += velY;
         // Gently ease velocity back toward idle auto-rotation
@@ -174,8 +174,10 @@
       rafId = window.requestAnimationFrame(renderFrame);
     }
 
+    var paused = false;
     function onPointerDown(e) {
       dragging = true;
+      paused = true;
       moved = false;
       var pt = e.touches ? e.touches[0] : e;
       lastX = pt.clientX;
@@ -198,9 +200,14 @@
 
     function onPointerUp() {
       dragging = false;
+      paused = false;
     }
 
     sphere.addEventListener('pointerdown', onPointerDown, { passive: true });
+    sphere.addEventListener('mouseenter', function () { paused = true; });
+    sphere.addEventListener('mouseleave', function () { if (!dragging) paused = false; });
+    sphere.addEventListener('focusin', function () { paused = true; });
+    sphere.addEventListener('focusout', function () { if (!dragging) paused = false; });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerup', onPointerUp, { passive: true });
     window.addEventListener('pointercancel', onPointerUp, { passive: true });
@@ -232,10 +239,57 @@
     window.addEventListener('resize', syncMode);
   }
 
+  function initHotOffersTicker() {
+    var sidebar2 = document.getElementById('sidebar2');
+    var list = sidebar2 ? sidebar2.querySelector('.widget-list') : null;
+    if (!sidebar2 || !list || list.children.length < 2) return;
+
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    var timer = null;
+    var interacting = false;
+
+    function rotateNext() {
+      if (interacting || document.hidden || window.innerWidth > 767) return;
+      var first = list.firstElementChild;
+      if (!first) return;
+      // Rotate smoothly only when user hasn't scrolled far manually
+      if (sidebar2.scrollLeft > 40) return;
+
+      first.classList.add('is-offer-leaving');
+      window.setTimeout(function () {
+        first.classList.remove('is-offer-leaving');
+        list.appendChild(first);
+        var nextFirst = list.firstElementChild;
+        if (nextFirst) {
+          nextFirst.classList.add('is-offer-entering');
+          window.setTimeout(function () {
+            nextFirst.classList.remove('is-offer-entering');
+          }, 320);
+        }
+      }, 220);
+    }
+
+    function start() {
+      if (timer) return;
+      timer = window.setInterval(rotateNext, 2200);
+    }
+
+    sidebar2.addEventListener('pointerdown', function () { interacting = true; }, { passive: true });
+    sidebar2.addEventListener('mouseenter', function () { interacting = true; });
+    sidebar2.addEventListener('mouseleave', function () { interacting = false; });
+    window.addEventListener('pointerup', function () { interacting = false; }, { passive: true });
+    window.addEventListener('pointercancel', function () { interacting = false; }, { passive: true });
+
+    start();
+  }
+
   function init() {
     normalizeHomeMetadata();
     showNewYearOffer();
     initMobileTagSphere();
+    initHotOffersTicker();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

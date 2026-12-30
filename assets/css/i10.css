@@ -325,8 +325,9 @@ body {
   .i10-sphere-tag:active,
   .i10-sphere-tag:focus {
     background: var(--glass-bg-green);
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.65);
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 8px 20px rgba(79, 133, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.55);
     outline: none;
   }
 
@@ -362,19 +363,17 @@ body {
 }
 
 /* =========================================================
-   BANNER (LIQUID GLASS CONTAINER & ROUNDED CARDS)
+   BANNER (3D LIQUID GLASS PHOTO SPHERE)
    ========================================================= */
 #banner {
   position: relative;
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
   border-radius: var(--radius-xl) !important;
-  margin-top: 14px !important;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: var(--glass-border);
-  box-shadow: var(--shadow-light);
+  margin-top: 12px !important;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .banner-placeholder {
@@ -382,6 +381,97 @@ body {
   padding: 46px 20px;
   color: var(--text-muted);
   font-weight: 600;
+}
+
+.i10-banner-sphere-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 6px;
+  padding: 6px 0 2px;
+  overflow: hidden;
+}
+
+.i10-banner-sphere {
+  position: relative;
+  width: min(100%, 420px);
+  width: 100%;
+  height: 310px;
+  margin: 0 auto;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.i10-banner-sphere:active {
+  cursor: grabbing;
+}
+
+.i10-banner-globe {
+  display: none;
+}
+
+.i10-banner-sphere-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 24px rgba(32, 58, 8, 0.2);
+  will-change: transform, opacity;
+  cursor: pointer;
+}
+
+.i10-banner-sphere-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.i10-banner-hint {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  opacity: 0.85;
+  text-align: center;
+}
+
+@media (max-width: 991px) {
+  .i10-banner-sphere {
+    height: 270px;
+  }
+}
+
+@media (max-width: 767px) {
+  .i10-banner-sphere {
+    width: min(100%, 320px);
+    height: 266px;
+    width: 100%;
+    height: 248px;
+  }
+
+  .i10-banner-globe {
+    width: 238px;
+    height: 238px;
+    width: calc(100% - 10px);
+    height: calc(100% - 20px);
+  }
+
+  .i10-banner-sphere-item {
+    width: 92px;
+    height: 92px;
+    width: 88px;
+    height: 88px;
+    border-radius: var(--radius-sm);
+  }
 }
 
 .banner-row {
@@ -535,10 +625,11 @@ body {
 }
 
 #sidebar1 .nav>li>a:hover,
-#sidebar1 .nav>li>a:focus {
-  background: rgba(166, 223, 75, 0.34);
-  border-color: rgba(118, 181, 0, 0.35);
-  color: var(--i10-deep);
+#sidebar1 .nav>li>a:focus,
+#sidebar1 .nav>li>a:active {
+  background: rgba(166, 223, 75, 0.42) !important;
+  border-color: rgba(118, 181, 0, 0.45);
+  color: var(--i10-deep) !important;
   transform: translateX(3px);
 }
 
@@ -576,6 +667,96 @@ body {
   background: rgba(166, 223, 75, 0.28);
   color: var(--i10-deep);
   transform: translateX(3px);
+}
+
+/* Mobile: compact single-row horizontally scrollable Liquid Glass chip strip */
+@media (max-width: 767px) {
+  #sidebar2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0 6px;
+    margin: 0 0 10px;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #sidebar2::-webkit-scrollbar {
+    display: none;
+  }
+
+  #sidebar2 .widget-title {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 8px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg-green);
+    color: #fff;
+    font-size: 11.5px;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    box-shadow: 0 6px 14px rgba(79, 133, 0, 0.22);
+  }
+
+  #sidebar2 .widget-list {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+
+  #sidebar2 .widget-list li {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 8px 13px;
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(45, 78, 10, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    transition: opacity 0.22s ease, transform 0.22s ease, background 0.2s ease;
+  }
+
+  #sidebar2 .widget-list li.is-offer-leaving {
+    opacity: 0;
+    transform: translateX(-10px) scale(0.96);
+  }
+
+  #sidebar2 .widget-list li.is-offer-entering {
+    animation: offerChipIn 0.3s ease;
+  }
+
+  @keyframes offerChipIn {
+    from {
+      opacity: 0;
+      transform: translateX(12px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  #sidebar2 .widget-list li:hover {
+    transform: none;
+  }
 }
 
 /* =========================================================
