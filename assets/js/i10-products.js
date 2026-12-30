@@ -18,8 +18,19 @@ const SITE_LOGO = SITE_CONFIG.SITE_LOGO || "https://res.cloudinary.com/diyvjay4f
 const SITE_LOGO_2 = SITE_CONFIG.SITE_LOGO_2 || "https://res.cloudinary.com/diyvjay4f/image/upload/v1778929451/i10_logo.png";
 const THEME = SITE_CONFIG.THEME || "#76b500";
 const CACHE_KEY = "i10_products_cache_v6";
-const CACHE_KEY_BANNER = "i10_banner_cache_v6";
+const CACHE_KEY_BANNER = "i10_banner_cache_v7";
+const BANNER_FALLBACK_URL = "/assets/js/banners.json";
 const CACHE_TTL = SITE_CONFIG.CACHE_TTL || 5 * 60 * 1000; // 5 phút
+let sharedSheetPromise = null;
+
+function fetchSheetRaw(forceRefresh = false) {
+  if (sharedSheetPromise && !forceRefresh) return sharedSheetPromise;
+  const promise = fetchJSON(getCacheBustedUrl(DATA_SOURCE_URL)).finally(() => {
+    if (sharedSheetPromise === promise) sharedSheetPromise = null;
+  });
+  sharedSheetPromise = promise;
+  return promise;
+}
 const SITE_TITLE_HOME = SITE_CONFIG.SITE_TITLE_HOME || "i10 STORE - LAPTOP THINKPAD US - ĐẲNG CẤP CÙNG THỜI GIAN";
 const SITE_TITLE_SUFFIX = SITE_CONFIG.SITE_TITLE_SUFFIX || "- i10 STORE";
 const SITE_META_DESC_HOME = SITE_CONFIG.SITE_META_DESC_HOME || "i10 STORE - Chuyên Laptop Thinkpad Mỹ cao cấp. Hiệu năng vượt trội, thiết kế bền bỉ. Máy trạm, văn phòng, Dell, Thinkpad.";
@@ -413,38 +424,84 @@ function parseSheetData(response) {
   return [];
 }
 
+function hasSheetColumnLabels(cols) {
+  return Array.isArray(cols) && cols.some(col => col && col.label && String(col.label).trim() !== "");
+}
+
 function getSheetHeaderCellValue(response, columnName, rowIndex = 1, fallbackColumnIndex = null) {
   if (!response || Array.isArray(response) || !response.table || !response.table.rows) return "";
 
   const cols = response.table.cols || [];
   const rows = response.table.rows || [];
-  const headerRow = rows[0];
-  const targetRow = rows[rowIndex];
-  if (!headerRow || !headerRow.c || !targetRow || !targetRow.c) return "";
+  if (!rows.length) return "";
 
-  const headers = headerRow.c.map((cell, idx) => {
-    const colLabel = cols[idx] && cols[idx].label ? cols[idx].label : "";
-    if (colLabel && colLabel.trim()) return colLabel.trim();
-    return (cell && cell.v !== undefined) ? String(cell.v).trim() : `col${idx}`;
+  const hasLabels = hasSheetColumnLabels(cols);
+  const headerRow = hasLabels ? null : rows[0];
+  const headers = (hasLabels ? cols : (headerRow && headerRow.c ? headerRow.c : [])).map((item, idx) => {
+    const colLabel = cols[idx] && cols[idx].label ? String(cols[idx].label).trim() : "";
+    if (colLabel) return colLabel;
+    return (item && item.v !== undefined && item.v !== null) ? String(item.v).trim() : `col${idx}`;
   });
 
-  let columnIndex = headers.findIndex(header => header === columnName);
+  const targetName = String(columnName || "").trim().toLowerCase();
+  let columnIndex = headers.findIndex(header => header.toLowerCase() === targetName);
   if (columnIndex < 0 && fallbackColumnIndex !== null) columnIndex = fallbackColumnIndex;
   if (columnIndex < 0) return "";
 
-  const cell = targetRow.c[columnIndex];
-  if (!cell) return "";
-  return cell.v !== undefined ? String(cell.v) : (cell.f || "");
+  // Google Visualization API đôi khi tách hàng 1 vào cols[].label (khi đó rows[0] chính là hàng 2 / ô AH2),
+  // và đôi khi giữ hàng 1 ở rows[0] (khi đó rows[1] mới là hàng 2 / ô AH2).
+  const candidateIndices = hasLabels ? [0, rowIndex] : [rowIndex, 1, 0];
+  const visited = new Set();
+
+  for (const idx of candidateIndices) {
+    if (idx < 0 || idx >= rows.length || visited.has(idx)) continue;
+    visited.add(idx);
+    const row = rows[idx];
+    if (!row || !row.c) continue;
+    const cell = row.c[columnIndex];
+    if (!cell) continue;
+    const value = cell.v !== undefined && cell.v !== null ? String(cell.v).trim() : (cell.f ? String(cell.f).trim() : "");
+    if (!value) continue;
+    // Bỏ qua nếu vô tình đọc trúng tên tiêu đề cột (ví dụ "Photos2") ở hàng 1.
+    if (value.toLowerCase() === targetName) continue;
+    return value;
+  }
+
+  return "";
+}
+
+function parseBannerRawValue(rawValue) {
+  if (!rawValue) return [];
+  if (Array.isArray(rawValue)) return rawValue;
+
+  const text = String(rawValue).trim();
+  if (!text) return [];
+
+  if (text.startsWith("[") || text.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(text);
+      return Array.isArray(parsed) ? parsed : [parsed];
+    } catch (e) {
+      console.warn("Không parse được JSON banner từ AH2, thử tách link ảnh trực tiếp:", e);
+    }
+  }
+
+  // Hỗ trợ dán trực tiếp link ảnh (1 link hoặc nhiều link cách nhau bởi dấu phẩy / xuống dòng)
+  return parseImageList(text);
 }
 
 /* === CONTROLS RENDERER === */
 function renderControls(container, onChange) {
-  const ctrl = document.createElement('div');
-  ctrl.id = "i10-controls";
+  const isControlsRoot = container && container.id === "i10-controls";
+  const ctrl = isControlsRoot ? container : document.createElement('div');
+  if (isControlsRoot) {
+    ctrl.innerHTML = "";
+  } else {
+    ctrl.id = "i10-controls";
+  }
   
   const sel = document.createElement('select');
   sel.className = "form-control";
-  sel.style.cssText = "padding:6px 8px;"; 
   sel.innerHTML = `
     <option value="default">Sắp xếp: Mặc định</option>
     <option value="price_asc">Giá: Tăng dần</option>
@@ -477,8 +534,7 @@ function renderControls(container, onChange) {
   const clearBtn = document.createElement('button');
   clearBtn.textContent = "Xóa lọc";
   clearBtn.className = "clear-btn";
-  clearBtn.style.marginLeft = "6px";
-searchWrap.appendChild(clearBtn);
+  searchWrap.appendChild(clearBtn);
   ctrl.appendChild(searchWrap);
 
   clearBtn.onclick = ()=>{
@@ -488,7 +544,9 @@ searchWrap.appendChild(clearBtn);
     onChange({ q:"", sort:"default", priceQuery: "" });
   };
 
-  container.prepend(ctrl);
+  if (!isControlsRoot) {
+    container.prepend(ctrl);
+  }
 
   const trigger = debounce(()=> onChange({ 
       q: input.value.trim(), 
@@ -543,7 +601,7 @@ async function getProductData(forceRefresh = false) {
     }
 
     if (!data) {
-      let raw = await fetchJSON(getCacheBustedUrl(DATA_SOURCE_URL));
+      let raw = await fetchSheetRaw(forceRefresh);
       
       // Parse nếu là Google Sheet format
       data = parseSheetData(raw);
@@ -553,11 +611,13 @@ async function getProductData(forceRefresh = false) {
         throw new Error("Dữ liệu không đúng định dạng");
       }
 
-      // Lưu cache
-      localStorage.setItem(CACHE_KEY, JSON.stringify({
-        timestamp: Date.now(),
-        items: data
-      }));
+      // Lưu cache (an toàn nếu bộ nhớ trình duyệt bị đầy / chế độ ẩn danh)
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          timestamp: Date.now(),
+          items: data
+        }));
+      } catch (e) { /* ignore storage quota errors */ }
     }
 
     // Xử lý slug
@@ -567,8 +627,11 @@ async function getProductData(forceRefresh = false) {
     return data;
   };
 
-  globalProductPromise = fetchData();
-  return globalProductPromise;
+  const promise = fetchData().finally(() => {
+    if (globalProductPromise === promise) globalProductPromise = null;
+  });
+  globalProductPromise = promise;
+  return promise;
 }
 
 async function getStartupProductData() {
@@ -1789,8 +1852,7 @@ function openOrderForm(product, titleText, parentOverlay) {
   };
 }
 /* -----------------------------------------------------
-   BANNER (TỐI ƯU CACHE localStorage)
-   (*** ĐÃ SỬA: TẢI FILE banners.json TĨNH ***)
+   BANNER (TỐI ƯU CACHE localStorage + SỬA ĐỌC Ô AH2)
    ----------------------------------------------------- */
 async function renderBanner() {
   const bannerContainer = document.getElementById("banner");
@@ -1806,81 +1868,83 @@ async function renderBanner() {
       const cached = localStorage.getItem(CACHE_KEY_BANNER);
       if (cached) {
         const { timestamp, items } = JSON.parse(cached);
-        if (Date.now() - timestamp < CACHE_TTL) banners = items;
+        if (Date.now() - timestamp < CACHE_TTL && Array.isArray(items) && items.length > 0) {
+          banners = items;
+        }
       }
     } catch (e) {
       console.warn("Lỗi đọc cache banner, đang tải lại...");
-      localStorage.removeItem(CACHE_KEY_BANNER);
+      try { localStorage.removeItem(CACHE_KEY_BANNER); } catch (_) { /* ignore */ }
     }
 
     if (!banners) {
       if (placeholder) placeholder.textContent = "Đang tải banner mới...";
-      
-      // Lấy dữ liệu từ Google Sheet Web - cột Photos2 (AH)
-      let raw = await fetchJSON(getCacheBustedUrl(DATA_SOURCE_URL));
-
-      // Lấy JSON banner từ ô AH2, dưới cột Photos2 của hàng tiêu đề.
-      const photos2Str = getSheetHeaderCellValue(raw, "Photos2", 0, 33);
-      if (!photos2Str) {
-        throw new Error("Không tìm thấy dữ liệu banner...");
-      }
 
       let bannerArray = [];
 
-      if (photos2Str && photos2Str.trim()) {
+      // 1. Lấy dữ liệu từ Google Sheet Web - ô AH2 (cột Photos2 / index 33)
+      try {
+        const raw = await fetchSheetRaw(false);
+        const photos2Str = getSheetHeaderCellValue(raw, "Photos2", 1, 33);
+        bannerArray = parseBannerRawValue(photos2Str);
+      } catch (sheetErr) {
+        console.warn("Không thể tải banner từ Google Sheet AH2:", sheetErr);
+      }
+
+      // 2. Fallback về banners.json tĩnh nếu AH2 trống / lỗi định dạng / lỗi mạng
+      if (!Array.isArray(bannerArray) || bannerArray.length === 0) {
         try {
-          // Parse JSON array từ Photos2
-          bannerArray = JSON.parse(photos2Str);
-          if (!Array.isArray(bannerArray)) bannerArray = [];
-        } catch (e) {
-          console.warn("Không parse được Photos2 JSON, thử kiểm tra lại:", e);
-          throw new Error("Dữ liệu không đúng định dạng ");
+          const fallbackRaw = await fetchJSON(getCacheBustedUrl(BANNER_FALLBACK_URL));
+          bannerArray = Array.isArray(fallbackRaw) ? fallbackRaw : [];
+          if (bannerArray.length > 0) {
+            console.info("Đã dùng fallback /assets/js/banners.json do ô AH2 chưa có dữ liệu hợp lệ.");
+          }
+        } catch (fallbackErr) {
+          console.warn("Không thể tải fallback banners.json:", fallbackErr);
         }
       }
 
-      // Normalize both Cloudinary and legacy Drive banner objects.
+      // Chuẩn hóa cả Cloudinary, Drive và URL ảnh trực tiếp.
       banners = bannerArray.map(normalizeImageItem).filter(hasImageSource);
-      
-      localStorage.setItem(CACHE_KEY_BANNER, JSON.stringify({
-        timestamp: Date.now(),
-        items: banners
-      }));
+
+      if (banners.length > 0) {
+        try {
+          localStorage.setItem(CACHE_KEY_BANNER, JSON.stringify({
+            timestamp: Date.now(),
+            items: banners
+          }));
+        } catch (e) { /* ignore storage quota errors */ }
+      }
     }
 
     if (!Array.isArray(banners) || banners.length === 0)
-      throw new Error("Không có dữ liệu banner");
+      throw new Error("Không có dữ liệu banner ở ô AH2 hoặc banners.json");
 
     // *** Xáo trộn banner ngẫu nhiên mỗi khi tải trang ***
     banners = shuffleArray(banners);
 
     bannerContainer.innerHTML = `
       <div class="banner-row">
-        <button class="banner-nav prev">❮</button>
+        <button class="banner-nav prev" type="button" aria-label="Banner trước">❮</button>
         <div class="banner-track" id="banner-track"></div>
-        <button class="banner-nav next">❯</button>
+        <button class="banner-nav next" type="button" aria-label="Banner tiếp theo">❯</button>
       </div>
     `;
 
-    // (*** LOGIC RENDER SLIDE (v12) ***)
     const track = document.getElementById("banner-track");
     const prevBtn = bannerContainer.querySelector(".banner-nav.prev");
     const nextBtn = bannerContainer.querySelector(".banner-nav.next");
     const total = banners.length;
     let currentIndex = 0;
-    
-    // (Lấy logic style từ i10.css của bạn)
-    const MAX_STACK = window.innerWidth > 768 ? 3 : 1;
-    const STACK_OVERLAP_PX = window.innerWidth > 768 ? 20 : 15;
+
     const SCALE_STEP = 0.1;
-    const ITEM_SIZE = window.innerWidth > 768 ? 220 : 150;
-    const BASE_SHIFT = window.innerWidth > 768 ? 130 : 90;
-    
+
     let bannerItems = [];
     for (let i = 0; i < total; i++) {
       const item = document.createElement('div');
       item.className = 'banner-item';
       item.onclick = (e) => {
-        const indexClicked = parseInt(e.currentTarget.dataset.index);
+        const indexClicked = parseInt(e.currentTarget.dataset.index, 10);
         if (indexClicked === currentIndex) return;
         let offset = indexClicked - currentIndex;
         if (offset > total / 2) offset -= total;
@@ -1890,21 +1954,22 @@ async function renderBanner() {
         restartAuto();
       };
       item.dataset.index = i;
-      item.style.zIndex = 1;
-      item.style.opacity = 0;
+      item.style.zIndex = "1";
+      item.style.opacity = "0";
       item.innerHTML = renderResponsiveImage(banners[i], `${banners[i].name || 'Banner'} - i10 Store`, "(max-width:768px) 120px, 220px");
       track.appendChild(item);
       bannerItems.push(item);
     }
     function getIndex(index) { return (index % total + total) % total; }
-    
+
     function updateLayout() {
-      // Cập nhật lại các biến khi resize
-      const currentMaxStack = window.innerWidth > 768 ? 3 : 1; 
-      const currentItemSize = window.innerWidth > 768 ? (window.innerWidth > 992 ? 220 : 180) : 120; // Thu nhỏ 1 chút
-      const currentBaseShift = window.innerWidth > 768 ? (window.innerWidth > 992 ? 130 : 110) : 80; 
-      const currentStackOverlap = window.innerWidth > 768 ? 20 : 15;
-      
+      const isDesktop = window.innerWidth > 768;
+      const isWide = window.innerWidth > 992;
+      const currentMaxStack = isDesktop ? 3 : 1;
+      const currentItemSize = isDesktop ? (isWide ? 220 : 180) : 120;
+      const currentBaseShift = isDesktop ? (isWide ? 130 : 110) : 80;
+      const currentStackOverlap = isDesktop ? 20 : 15;
+
       bannerItems.forEach((item, index) => {
         let offset = index - currentIndex;
         if (offset > total / 2) offset -= total;
@@ -1913,9 +1978,13 @@ async function renderBanner() {
         const direction = offset / (absOffset || 1);
         const isVisible = absOffset <= currentMaxStack;
         if (isVisible) {
-          let translateX; let scale; let zIndex;
+          let translateX;
+          let scale;
+          let zIndex;
           if (offset === 0) {
-            scale = 1; zIndex = 10; translateX = '-50%';
+            scale = 1;
+            zIndex = 10;
+            translateX = '-50%';
           } else {
             const stackLayer = absOffset;
             scale = 1 - stackLayer * SCALE_STEP;
@@ -1928,30 +1997,53 @@ async function renderBanner() {
             }
             translateX = `calc(-50% + ${direction * (currentBaseShift + accumulatedShift)}px)`;
           }
-          item.style.cssText += `
-            opacity: 1; z-index: ${zIndex}; left: 50%;
-            width: ${currentItemSize}px; height: ${currentItemSize}px; 
-            transform: translateX(${translateX}) scale(${scale});
-          `;
+          // Gán trực tiếp từng thuộc tính để tránh lặp vô hạn chuỗi style.cssText
+          item.style.opacity = "1";
+          item.style.zIndex = String(zIndex);
+          item.style.left = "50%";
+          item.style.width = `${currentItemSize}px`;
+          item.style.height = `${currentItemSize}px`;
+          item.style.transform = `translateX(${translateX}) scale(${scale})`;
+          item.style.pointerEvents = "auto";
         } else {
-          item.style.opacity = 0; item.style.zIndex = 0;
-          item.style.transform = 'translateY(100%) scale(0.5)';
+          item.style.opacity = "0";
+          item.style.zIndex = "0";
+          item.style.transform = "translate(-50%, 100%) scale(0.5)";
+          item.style.pointerEvents = "none";
         }
       });
     }
-    
+
     function nextSlide() { currentIndex = getIndex(currentIndex + 1); updateLayout(); }
     function prevSlide() { currentIndex = getIndex(currentIndex - 1); updateLayout(); }
-    
+
     updateLayout();
     nextBtn.onclick = () => { nextSlide(); restartAuto(); };
     prevBtn.onclick = () => { prevSlide(); restartAuto(); };
-    
-    let autoTimer = setInterval(nextSlide, 4000);
-    function restartAuto() {
-      clearInterval(autoTimer);
+
+    let autoTimer = null;
+    function startAuto() {
+      if (autoTimer || document.hidden || total <= 1) return;
       autoTimer = setInterval(nextSlide, 4000);
     }
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+    function restartAuto() {
+      stopAuto();
+      startAuto();
+    }
+
+    startAuto();
+    bannerContainer.addEventListener('mouseenter', stopAuto);
+    bannerContainer.addEventListener('mouseleave', startAuto);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAuto();
+      else startAuto();
+    });
     window.addEventListener('resize', debounce(updateLayout, 100));
 
   } catch (err) {
