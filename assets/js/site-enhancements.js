@@ -84,7 +84,7 @@
 
     var hint = document.createElement('div');
     hint.className = 'i10-sphere-hint';
-    hint.textContent = '↻ Vuốt để xoay cầu danh mục';
+    hint.textContent = '↻';
 
     wrap.appendChild(sphere);
     wrap.appendChild(hint);
