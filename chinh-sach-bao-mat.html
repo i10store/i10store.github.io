@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Chính sách quyền riêng tư của i10 Store (ThinkPad US) áp dụng cho website i10store.com và ứng dụng tự động trả lời tin nhắn trên Facebook Messenger.">
+  <meta name="keywords"
+    content="Chính sách quyền riêng tư, Chính sách bảo mật, i10 Store, Messenger Bot, Privacy Policy, Data Deletion">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://i10store.com/chinh-sach-bao-mat.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Chính sách quyền riêng tư | i10 Store - ThinkPad US">
+  <meta property="og:description"
+    content="Cam kết bảo mật dữ liệu khách hàng, cơ chế bot tự động trả lời tin nhắn Facebook Messenger và hướng dẫn yêu cầu xóa dữ liệu tại i10 Store.">
+  <meta property="og:url" content="https://i10store.com/chinh-sach-bao-mat.html">
+  <meta property="og:image" content="https://res.cloudinary.com/diyvjay4f/image/upload/v1780143267/i10_logo_og.png">
+  <title>Chính sách quyền riêng tư | i10 Store - ThinkPad US</title>
+
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/i10.css">
+  <script src="/assets/js/i10-config.min.js"></script>
+  <script src="/assets/js/config.js"></script>
+
+  <style>
+    :root {
+      --i10-green: #76b500;
+      --i10-green-dark: #548300;
+      --i10-green-soft: #f2f8e6;
+      --i10-border: #e3edd0;
+      --i10-text: #2c3128;
+      --i10-muted: #5c6555;
+      --i10-bg-card: #ffffff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .policy-wrapper {
+      max-width: 900px;
+      margin: 0 auto 40px;
+    }
+
+    .policy-breadcrumb {
+      background: #fff;
+      border-radius: 10px;
+      padding: 11px 18px;
+      margin: 20px 0 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      font-size: 14px;
+    }
+
+    .policy-breadcrumb a {
+      color: var(--i10-green-dark);
+      font-weight: 500;
+    }
+
+    /* Hero card */
+    .policy-hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f5faeb 100%);
+      border-radius: 16px;
+      padding: 36px 34px 30px;
+      box-shadow: 0 8px 26px rgba(45, 70, 0, 0.08);
+      border: 1px solid var(--i10-border);
+      border-top: 5px solid var(--i10-green);
+      margin-bottom: 24px;
+      text-align: center;
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    .policy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--i10-green-soft);
+      color: var(--i10-green-dark);
+      border: 1px solid #cfe3a8;
+      border-radius: 999px;
+      padding: 5px 15px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .policy-hero h1 {
+      font-family: 'Comfortaa', 'Roboto', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1f261b;
+      margin: 0 0 10px;
+      line-height: 1.3;
+    }
+
+    .policy-hero-subtitle {
+      font-size: 15.5px;
+      color: var(--i10-muted);
+      max-width: 680px;
+      margin: 0 auto 18px;
+      line-height: 1.65;
+    }
+
+    .policy-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 22px;
+      font-size: 13.5px;
+      color: #4b5544;
+      padding-top: 14px;
+      border-top: 1px dashed #d3e1b9;
+    }
+
+    .policy-meta span i {
+      color: var(--i10-green);
+      margin-right: 6px;
+    }
+
+    /* Quick highlights */
+    .policy-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+      animation: fadeInUp 0.55s ease-out forwards;
+    }
+
+    .highlight-card {
+      flex: 1 1 220px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px 18px;
+      border: 1px solid #edf2e3;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .highlight-icon {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--i10-green-soft);
+      color: var(--i10-green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .highlight-card strong {
+      display: block;
+      font-size: 14.5px;
+      color: #20261d;
+      margin-bottom: 3px;
+    }
+
+    .highlight-card span {
+      display: block;
+      font-size: 13px;
+      color: var(--i10-muted);
+      line-height: 1.5;
+    }
+
+    /* Table of contents */
+    .policy-toc {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px 26px;
+      border: 1px solid #edf2e3;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      margin-bottom: 24px;
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    .policy-toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--i10-green-dark);
+      margin: 0 0 12px;
+    }
+
+    .policy-toc-grid {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 24px;
+    }
+
+    .policy-toc-grid a {
+      color: #36402f;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+
+    .policy-toc-grid a:hover {
+      color: var(--i10-green-dark);
+      text-decoration: underline;
+    }
+
+    .policy-toc-grid .toc-num {
+      color: var(--i10-green);
+      font-weight: 700;
+    }
+
+    /* Main policy body card */
+    .policy-card {
+      background: var(--i10-bg-card);
+      border-radius: 16px;
+      padding: 34px 36px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      border: 1px solid #edf2e3;
+      margin-bottom: 26px;
+      animation: fadeInUp 0.65s ease-out forwards;
+    }
+
+    .policy-section {
+      padding: 22px 0;
+      border-bottom: 1px solid #eef2e6;
+      scroll-margin-top: 20px;
+    }
+
+    .policy-section:first-child {
+      padding-top: 0;
+    }
+
+    .policy-section:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .policy-section h2 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #1f261b;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.4;
+    }
+
+    .section-num {
+      flex: 0 0 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--i10-green);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-en {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #77826f;
+    }
+
+    .policy-section p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--i10-text);
+      margin: 0 0 12px;
+    }
+
+    .policy-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 14px;
+    }
+
+    .policy-list li {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 9px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--i10-text);
+    }
+
+    .policy-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-list li::before {
+      content: "\f00c";
+      font-family: FontAwesome;
+      position: absolute;
+      left: 0;
+      top: 2px;
+      color: var(--i10-green);
+      font-size: 13.5px;
+    }
+
+    .policy-note {
+      background: #f8fbf2;
+      border-left: 4px solid var(--i10-green);
+      border-radius: 0 10px 10px 0;
+      padding: 13px 16px;
+      margin-top: 12px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #36402f;
+    }
+
+    .policy-note strong {
+      color: var(--i10-green-dark);
+    }
+
+    /* Highlighted Data Deletion section */
+    .policy-deletion-box {
+      background: linear-gradient(180deg, #f6fbec 0%, #ffffff 100%);
+      border: 1.5px solid #c5de95;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-top: 8px;
+    }
+
+    .deletion-steps {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 14px;
+    }
+
+    .deletion-steps li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      font-size: 14.8px;
+      line-height: 1.65;
+      color: var(--i10-text);
+    }
+
+    .deletion-steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-badge {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--i10-green-dark);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Contact Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .contact-box {
+      background: #fafcf6;
+      border: 1px solid var(--i10-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .contact-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(118, 181, 0, 0.12);
+    }
+
+    .contact-box h4 {
+      color: var(--i10-green-dark);
+      font-weight: 700;
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-box h4 i {
+      color: var(--i10-green);
+      width: 18px;
+      text-align: center;
+    }
+
+    .contact-box p {
+      font-size: 14.5px;
+      color: #333;
+      margin: 0 0 4px;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .contact-box a {
+      color: var(--i10-green-dark);
+      font-weight: 600;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .policy-hero {
+        padding: 26px 18px 22px;
+      }
+
+      .policy-hero h1 {
+        font-size: 22px;
+      }
+
+      .policy-card {
+        padding: 22px 18px;
+      }
+
+      .policy-toc {
+        padding: 16px 18px;
+      }
+
+      .policy-toc-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .policy-deletion-box {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body class="cnt-home">
+
+  <header class="header-style-1">
+    <div class="top-bar animate-dropdown">
+      <div class="container"></div>
+    </div>
+    <div class="main-header">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12 col-sm-12 col-md-3 logo-holder">
+            <div class="logo-box">
+              <div class="brand-name">i10 STORE</div>
+              <a href="./index.html">
+                <img id="site-logo" width="100" height="100" alt="i10 Store Logo">
+              </a>
+            </div>
+          </div>
+
+          <div class="col-xs-12 col-sm-12 col-md-9 top-search-holder">
+            <div id="i10-scroll" style="font-size: 16px; font-weight: bold; padding: 5px;">
+              <marquee behavior="scroll" onmouseover="this.stop()" onmouseout="this.start()" scrollamount="3"
+                style="color: #fff;">
+                i10 Store - Chuyên Laptop ThinkPad Mỹ - Cam kết minh bạch thông tin và bảo vệ quyền riêng tư của khách hàng...
+              </marquee>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="body-content outer-top-xs">
+    <div class="container">
+      <div class="policy-wrapper">
+
+        <ol class="breadcrumb policy-breadcrumb">
+          <li><a href="./index.html"><i class="fa fa-home"></i> Trang chủ</a></li>
+          <li class="active">Chính sách quyền riêng tư</li>
+        </ol>
+
+        <!-- Hero -->
+        <section class="policy-hero">
+          <div class="policy-badge">
+            <i class="fa fa-shield"></i> Privacy Policy &amp; Messenger Data Protection
+          </div>
+          <h1>Chính sách quyền riêng tư</h1>
+          <p class="policy-hero-subtitle">
+            Áp dụng cho website <strong>i10store.com</strong> và ứng dụng <strong>bot tự động trả lời tin nhắn
+              Facebook Messenger</strong> của <strong>i10 Store - Chuyên Laptop ThinkPad US</strong>.
+          </p>
+          <div class="policy-meta">
+            <span><i class="fa fa-calendar"></i> Cập nhật lần cuối: <strong>01/01/2027</strong></span>
+            <span><i class="fa fa-check-circle"></i> Hiệu lực: <strong>Áp dụng ngay khi ban hành</strong></span>
+            <span><i class="fa fa-facebook-square"></i> Tương thích: <strong>Meta Platform Policy</strong></span>
+          </div>
+        </section>
+
+        <!-- 3 Highlights -->
+        <section class="policy-highlights" aria-label="Tóm tắt cam kết bảo mật">
+          <div class="highlight-card">
+            <div class="highlight-icon"><i class="fa fa-lock"></i></div>
+            <div>
+              <strong>Không bán dữ liệu</strong>
+              <span>Không mua bán, cho thuê hay chia sẻ dữ liệu khách hàng cho bên thứ ba vì mục đích quảng cáo.</span>
+            </div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon"><i class="fa fa-comments"></i></div>
+            <div>
+              <strong>Chỉ phục vụ tư vấn</strong>
+              <span>Dữ liệu tin nhắn chỉ dùng để trả lời câu hỏi, tư vấn laptop và hỗ trợ đặt lịch/giữ máy.</span>
+            </div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon"><i class="fa fa-trash-o"></i></div>
+            <div>
+              <strong>Xóa dữ liệu dễ dàng</strong>
+              <span>Khách hàng có thể yêu cầu xóa lịch sử hội thoại bất kỳ lúc nào qua Messenger hoặc Hotline/Zalo.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Table of Contents -->
+        <nav class="policy-toc" aria-label="Mục lục chính sách">
+          <p class="policy-toc-title"><i class="fa fa-list-ul"></i> Mục lục nhanh</p>
+          <ul class="policy-toc-grid">
+            <li><a href="#tong-quan"><span class="toc-num">1.</span> Tổng quan &amp; phạm vi áp dụng</a></li>
+            <li><a href="#du-lieu-thu-thap"><span class="toc-num">2.</span> Dữ liệu chúng tôi thu thập</a></li>
+            <li><a href="#muc-dich-su-dung"><span class="toc-num">3.</span> Mục đích sử dụng dữ liệu</a></li>
+            <li><a href="#bot-tu-dong"><span class="toc-num">4.</span> Cơ chế trả lời tự động (Bot)</a></li>
+            <li><a href="#chia-se-du-lieu"><span class="toc-num">5.</span> Chia sẻ dữ liệu &amp; bên thứ ba</a></li>
+            <li><a href="#bao-mat-luu-tru"><span class="toc-num">6.</span> Bảo mật &amp; thời gian lưu trữ</a></li>
+            <li><a href="#quyen-nguoi-dung"><span class="toc-num">7.</span> Quyền của người dùng</a></li>
+            <li><a href="#xoa-du-lieu"><span class="toc-num">8.</span> Hướng dẫn xóa dữ liệu người dùng</a></li>
+            <li><a href="#tre-em"><span class="toc-num">9.</span> Bảo vệ quyền riêng tư của trẻ em</a></li>
+            <li><a href="#lien-he"><span class="toc-num">10.</span> Thay đổi chính sách &amp; liên hệ</a></li>
+          </ul>
+        </nav>
+
+        <!-- Policy Content -->
+        <main class="policy-card">
+
+          <section class="policy-section" id="tong-quan">
+            <h2>
+              <span class="section-num">1</span>
+              <span>Tổng quan &amp; phạm vi áp dụng<span class="section-en">Overview &amp; Scope</span></span>
+            </h2>
+            <p>
+              <strong>i10 Store - ThinkPad US</strong> (địa chỉ: 07 Đô Đốc Tuyết, Hòa Xuân, Đà Nẵng) tôn trọng và cam
+              kết bảo vệ quyền riêng tư của khách hàng. Chính sách này giải thích cách chúng tôi tiếp nhận, sử dụng,
+              lưu trữ và bảo vệ thông tin khi khách hàng truy cập website <strong>https://i10store.com</strong> hoặc
+              nhắn tin với Trang Facebook / Messenger của i10 Store thông qua ứng dụng tự động trả lời tin nhắn
+              (sử dụng nền tảng Meta Messenger API).
+            </p>
+            <p>
+              Bằng việc chủ động gửi tin nhắn cho Trang Facebook của i10 Store, khách hàng đồng ý với cách thức xử lý
+              thông tin được mô tả trong Chính sách này nhằm mục đích hỗ trợ và tư vấn sản phẩm.
+            </p>
+          </section>
+
+          <section class="policy-section" id="du-lieu-thu-thap">
+            <h2>
+              <span class="section-num">2</span>
+              <span>Dữ liệu chúng tôi thu thập<span class="section-en">Information We Collect</span></span>
+            </h2>
+            <p>
+              Khi khách hàng tương tác với Trang Facebook của i10 Store qua Messenger, ứng dụng chỉ tiếp nhận các thông
+              tin tối thiểu cần thiết do nền tảng Meta cung cấp thông qua API chính thức:
+            </p>
+            <ul class="policy-list">
+              <li><strong>Định danh hội thoại trên Trang (PSID / ID phiên chat):</strong> Mã định danh kỹ thuật chỉ có
+                phạm vi trong Trang của i10 Store để phản hồi đúng người gửi.</li>
+              <li><strong>Nội dung tin nhắn &amp; tệp đính kèm:</strong> Câu hỏi, yêu cầu cấu hình laptop, hình ảnh
+                hoặc thông tin khách hàng chủ động gửi để được tư vấn.</li>
+              <li><strong>Thông tin hiển thị cơ bản:</strong> Tên hiển thị hoặc ảnh đại diện công khai trên Messenger
+                (nếu được Meta API trả về trong phạm vi quyền được cấp).</li>
+              <li><strong>Dữ liệu kỹ thuật hội thoại:</strong> Thời điểm gửi/nhận tin nhắn và trạng thái xử lý nhằm
+                đảm bảo bot không trả lời lặp hoặc bỏ sót tin nhắn của khách.</li>
+            </ul>
+            <div class="policy-note">
+              <strong>Lưu ý:</strong> Ứng dụng bot của i10 Store <strong>không</strong> thu thập mật khẩu, thông tin
+              thẻ ngân hàng, mã OTP hay bất kỳ dữ liệu nhạy cảm nào không liên quan đến việc tư vấn laptop.
+            </div>
+          </section>
+
+          <section class="policy-section" id="muc-dich-su-dung">
+            <h2>
+              <span class="section-num">3</span>
+              <span>Mục đích sử dụng dữ liệu<span class="section-en">How We Use Information</span></span>
+            </h2>
+            <p>Dữ liệu thu thập từ tin nhắn Messenger chỉ được sử dụng cho các mục đích hợp pháp sau:</p>
+            <ul class="policy-list">
+              <li>Tự động trả lời nhanh các câu hỏi thường gặp (cấu hình, giá bán, tình trạng sẵn hàng, chính sách bảo
+                hành, đổi trả, giao hàng toàn quốc và địa chỉ cửa hàng).</li>
+              <li>Tư vấn chọn dòng máy ThinkPad / laptop phù hợp với nhu cầu công việc và ngân sách của khách hàng.</li>
+              <li>Hỗ trợ đặt lịch xem máy, giữ máy hoặc ghi nhận thông tin giao hàng/bảo hành khi khách hàng yêu cầu.</li>
+              <li>Chuyển tiếp cuộc hội thoại sang nhân viên tư vấn trực tiếp đối với các yêu cầu chuyên sâu.</li>
+              <li>Cải thiện chất lượng phản hồi tự động và trải nghiệm chăm sóc khách hàng của i10 Store.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="bot-tu-dong">
+            <h2>
+              <span class="section-num">4</span>
+              <span>Cơ chế trả lời tự động (Bot)<span class="section-en">Automated Messaging Disclosure</span></span>
+            </h2>
+            <p>
+              Trang Facebook của i10 Store có sử dụng hệ thống <strong>bot tự động trả lời tin nhắn</strong> tích hợp
+              qua API chính thức của Meta (quyền <code>pages_messaging</code> và các quyền liên quan đến Trang do quản
+              trị viên cấp phép) để phản hồi khách hàng nhanh chóng 24/7.
+            </p>
+            <ul class="policy-list">
+              <li>Ứng dụng chỉ phản hồi tin nhắn do khách hàng chủ động gửi tới Trang theo đúng chính sách cửa sổ nhắn
+                tin của Meta.</li>
+              <li>Chúng tôi không sử dụng ứng dụng để gửi tin nhắn rác (spam) hoặc nội dung quảng cáo trái phép.</li>
+              <li>Bất kỳ lúc nào, khách hàng có thể yêu cầu <strong>gặp nhân viên tư vấn trực tiếp</strong> ngay trong
+                khung chat hoặc liên hệ Hotline/Zalo <strong>0838.288.000</strong>.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="chia-se-du-lieu">
+            <h2>
+              <span class="section-num">5</span>
+              <span>Chia sẻ dữ liệu &amp; bên thứ ba<span class="section-en">Data Sharing &amp; Third Parties</span></span>
+            </h2>
+            <p>
+              i10 Store <strong>cam kết KHÔNG bán, không cho thuê, không trao đổi</strong> dữ liệu cá nhân hoặc nội
+              dung tin nhắn của khách hàng cho bất kỳ bên thứ ba nào vì mục đích thương mại hoặc quảng cáo.
+            </p>
+            <p>Dữ liệu chỉ được xử lý trong các trường hợp giới hạn sau:</p>
+            <ul class="policy-list">
+              <li>Thông qua hạ tầng kỹ thuật cần thiết để vận hành ứng dụng (nền tảng Meta Messenger Platform và dịch vụ
+                máy chủ/lưu trữ bảo mật) với nghĩa vụ giữ bí mật thông tin.</li>
+              <li>Khi có sự đồng ý rõ ràng từ khách hàng (ví dụ: cung cấp thông tin cho đơn vị vận chuyển khi giao máy).</li>
+              <li>Khi có yêu cầu hợp pháp từ cơ quan nhà nước có thẩm quyền theo quy định pháp luật Việt Nam.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="bao-mat-luu-tru">
+            <h2>
+              <span class="section-num">6</span>
+              <span>Bảo mật &amp; thời gian lưu trữ<span class="section-en">Data Security &amp; Retention</span></span>
+            </h2>
+            <p>
+              Chúng tôi áp dụng các biện pháp bảo mật kỹ thuật và quản trị phù hợp để bảo vệ dữ liệu khỏi truy cập trái
+              phép, mất mát hoặc rò rỉ, bao gồm:
+            </p>
+            <ul class="policy-list">
+              <li>Truyền tải dữ liệu qua giao thức mã hóa an toàn <strong>HTTPS / TLS</strong>.</li>
+              <li>Giới hạn quyền truy cập dữ liệu và mã khóa API/Webhook chỉ dành cho người vận hành có thẩm quyền của
+                i10 Store.</li>
+              <li>Chỉ lưu trữ dữ liệu hội thoại trong thời gian cần thiết để hoàn tất việc tư vấn, hỗ trợ đặt/giữ máy,
+                bảo hành hoặc theo quy định pháp luật. Dữ liệu không còn cần thiết sẽ được rà soát và xóa định kỳ hoặc
+                ngay khi nhận được yêu cầu xóa hợp lệ từ khách hàng.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="quyen-nguoi-dung">
+            <h2>
+              <span class="section-num">7</span>
+              <span>Quyền của người dùng<span class="section-en">Your Privacy Rights</span></span>
+            </h2>
+            <p>Đối với dữ liệu của mình, khách hàng có đầy đủ các quyền sau:</p>
+            <ul class="policy-list">
+              <li><strong>Quyền được biết &amp; truy cập:</strong> Yêu cầu biết i10 Store đang lưu trữ thông tin gì từ
+                cuộc hội thoại của bạn.</li>
+              <li><strong>Quyền chỉnh sửa:</strong> Yêu cầu cập nhật hoặc đính chính thông tin liên hệ/yêu cầu đã gửi.</li>
+              <li><strong>Quyền xóa dữ liệu:</strong> Yêu cầu xóa toàn bộ dữ liệu hội thoại khỏi hệ thống lưu trữ nội
+                bộ của ứng dụng bot.</li>
+              <li><strong>Quyền ngừng tương tác:</strong> Ngừng nhận phản hồi tự động bất kỳ lúc nào bằng cách ngừng
+                nhắn tin, xóa đoạn chat hoặc chặn Trang Facebook của i10 Store.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="xoa-du-lieu">
+            <h2>
+              <span class="section-num">8</span>
+              <span>Hướng dẫn xóa dữ liệu người dùng<span class="section-en">User Data Deletion Instructions</span></span>
+            </h2>
+            <div class="policy-deletion-box">
+              <p>
+                Nếu bạn muốn xóa dữ liệu hội thoại đã phát sinh với bot tự động của <strong>i10 Store</strong> trên
+                Facebook Messenger, vui lòng thực hiện một trong hai cách dưới đây:
+              </p>
+              <ul class="deletion-steps">
+                <li>
+                  <span class="step-badge">1</span>
+                  <div>
+                    <strong>Gửi yêu cầu trực tiếp qua Facebook Messenger:</strong> Nhắn cho Trang Facebook của i10 Store
+                    với nội dung <em>&ldquo;Yêu cầu xóa dữ liệu&rdquo;</em> để nhân viên xác nhận và xử lý.
+                  </div>
+                </li>
+                <li>
+                  <span class="step-badge">2</span>
+                  <div>
+                    <strong>Liên hệ Hotline / Zalo:</strong> Gọi hoặc nhắn tin tới số
+                    <a href="tel:0838288000"><strong>0838.288.000</strong></a> (Zalo:
+                    <a target="_blank" rel="noopener noreferrer" href="https://zalo.me/0838288000"><strong>zalo.me/0838288000</strong></a>),
+                    kèm tên hiển thị Facebook hoặc khoảng thời gian bạn đã nhắn tin để chúng tôi định danh đúng phiên
+                    hội thoại.
+                  </div>
+                </li>
+                <li>
+                  <span class="step-badge">3</span>
+                  <div>
+                    <strong>Xác nhận &amp; hoàn tất:</strong> Sau khi xác minh yêu cầu, i10 Store sẽ xóa dữ liệu hội
+                    thoại tương ứng khỏi hệ thống lưu trữ của ứng dụng bot trong vòng <strong>7–15 ngày làm việc</strong>
+                    (tối đa không quá 30 ngày) và gửi thông báo xác nhận tới bạn.
+                  </div>
+                </li>
+              </ul>
+              <p style="font-size: 13.5px; color: #5c6555; margin-bottom: 0;">
+                <i class="fa fa-info-circle" style="color: #76b500;"></i>
+                Ngoài ra, bạn có thể tự xóa lịch sử tin nhắn trên ứng dụng Facebook/Messenger của mình theo hướng dẫn
+                chính thức của Meta. Lưu ý: việc xóa dữ liệu tại hệ thống của chúng tôi không ảnh hưởng đến các thông
+                tin lưu trữ trên máy chủ riêng của Meta.
+              </p>
+            </div>
+          </section>
+
+          <section class="policy-section" id="tre-em">
+            <h2>
+              <span class="section-num">9</span>
+              <span>Bảo vệ quyền riêng tư của trẻ em<span class="section-en">Children&rsquo;s Privacy</span></span>
+            </h2>
+            <p>
+              Website và dịch vụ tư vấn của i10 Store không hướng tới trẻ em dưới 13 tuổi và chúng tôi không chủ ý thu
+              thập thông tin cá nhân từ trẻ em dưới 13 tuổi. Nếu phát hiện có dữ liệu được gửi ngoài ý muốn từ đối tượng
+              này, phụ huynh hoặc người giám hộ vui lòng liên hệ với chúng tôi qua Hotline/Zalo
+              <strong>0838.288.000</strong> để được hỗ trợ xóa bỏ kịp thời.
+            </p>
+          </section>
+
+          <section class="policy-section" id="lien-he">
+            <h2>
+              <span class="section-num">10</span>
+              <span>Thay đổi chính sách &amp; thông tin liên hệ<span class="section-en">Policy Updates &amp; Contact</span></span>
+            </h2>
+            <p>
+              i10 Store có thể cập nhật Chính sách quyền riêng tư này khi bổ sung tính năng mới hoặc để đáp ứng các yêu
+              cầu pháp lý và quy định cập nhật của Meta. Phiên bản mới nhất sẽ luôn được đăng tải công khai tại
+              <strong>https://i10store.com/chinh-sach-bao-mat.html</strong> kèm ngày cập nhật ở đầu trang.
+            </p>
+            <p>Mọi câu hỏi, góp ý hoặc yêu cầu liên quan đến quyền riêng tư và dữ liệu cá nhân, vui lòng liên hệ:</p>
+
+            <div class="contact-grid">
+              <div class="contact-box">
+                <h4><i class="fa fa-building-o"></i> Đơn vị vận hành</h4>
+                <p><strong>i10 Store - Chuyên Laptop ThinkPad US</strong></p>
+                <p>07 Đô Đốc Tuyết, Hòa Xuân, Đà Nẵng</p>
+                <p><a target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/per9zVSSRiaKnMxu5">Xem bản đồ Google Maps &rarr;</a></p>
+              </div>
+              <div class="contact-box">
+                <h4><i class="fa fa-phone"></i> Điện thoại &amp; Zalo</h4>
+                <p>Hotline: <a href="tel:0838288000">0838.288.000</a></p>
+                <p>Zalo hỗ trợ: <a target="_blank" rel="noopener noreferrer" href="https://zalo.me/0838288000">zalo.me/0838288000</a></p>
+              </div>
+              <div class="contact-box">
+                <h4><i class="fa fa-facebook-official"></i> Trang Facebook / Messenger</h4>
+                <p>Fanpage: <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/quanghieu29492">ThinkPad US (i10 Store)</a></p>
+                <p>Hỗ trợ tiếp nhận yêu cầu xóa dữ liệu qua tin nhắn.</p>
+              </div>
+              <div class="contact-box">
+                <h4><i class="fa fa-globe"></i> Website chính thức</h4>
+                <p><a href="https://i10store.com/">https://i10store.com/</a></p>
+                <p>Trang liên hệ: <a href="/contact.html">i10store.com/contact.html</a></p>
+              </div>
+            </div>
+          </section>
+
+        </main>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="hotline-phone-ring-wrap">
+    <div class="hotline-phone-ring">
+      <div class="hotline-phone-ring-circle"></div>
+      <div class="hotline-phone-ring-circle-fill"></div>
+      <div class="hotline-phone-ring-img-circle">
+        <a href="tel:0838288000" class="pps-btn-img">
+          <img src="https://res.cloudinary.com/diyvjay4f/image/upload/v1778929451/i10_logo.png" alt="Gọi điện thoại"
+            width="50">
+        </a>
+      </div>
+    </div>
+    <div class="hotline-bar">
+      <a target="_blank" rel="noopener noreferrer" href="https://zalo.me/0838288000">
+        <span class="text-hotline">0838.288.000</span>
+      </a>
+    </div>
+  </div>
+
+  <footer id="footer" class="footer color-bg">
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="row">
+
+          <div class="col-xs-12 col-sm-12 col-md-6">
+            <div class="module-heading">
+              <h4 class="module-title">i10 STORE - THINKPAD US</h4>
+            </div>
+            <div class="module-body">
+              <ul class="toggle-footer">
+                <li class="media">
+                  <div class="pull-left">
+                    <span class="icon fa-stack fa-lg">
+                      <i class="fa fa-map-marker fa-stack-1x fa-inverse"></i>
+                    </span>
+                  </div>
+                  <div class="media-body">
+                    <p>07 Đô Đốc Tuyết, Hòa Xuân, Đà Nẵng</p>
+                  </div>
+                </li>
+                <li class="media">
+                  <div class="pull-left">
+                    <span class="icon fa-stack fa-lg">
+                      <i class="fa fa-phone fa-stack-1x fa-inverse"></i>
+                    </span>
+                  </div>
+                  <div class="media-body">
+                    <p>Hotline/Zalo: <a href="tel:0838288000">0838.288.000</a></p>
+                  </div>
+                </li>
+                <li class="media">
+                  <div class="pull-left">
+                    <span class="icon fa-stack fa-lg">
+                      <i class="fa fa-facebook fa-stack-1x fa-inverse"></i>
+                    </span>
+                  </div>
+                  <div class="media-body">
+                    <p><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/quanghieu29492">ThinkPad US</a></p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-xs-12 col-sm-6 col-md-6">
+            <div class="module-heading">
+              <h4 class="module-title">THÔNG TIN &amp; HỖ TRỢ</h4>
+            </div>
+            <div class="module-body">
+              <ul class="list-unstyled">
+                <li><a href="/index.html"><i class="fa fa-caret-right"></i> Trang chủ</a></li>
+                <li><a href="/index.html?filter=available"><i class="fa fa-caret-right"></i> Sản phẩm sẵn hàng</a></li>
+                <li><a href="/chinh-sach-bao-mat.html"><i class="fa fa-caret-right"></i> Chính sách bảo mật</a></li>
+                <li><a href="/contact.html"><i class="fa fa-caret-right"></i> Liên hệ</a></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="copyright-bar">
+      <div class="container">
+        <div class="col-xs-12 col-sm-12 no-padding">
+          <p style="text-align:center; margin:0; padding:10px 0; border-top: 1px solid rgba(0,0,0,0.2);">
+            Các sản phẩm đã qua sử dụng, được kiểm tra kỹ, sẽ được đổi trả trong vòng 30 ngày và bảo hành đầy đủ...
+          </p>
+          <p style="text-align:center; margin:0; padding:10px 0; border-top: 1px solid rgba(0,0,0,0.2);">
+            &copy; 2027 i10 Store - Chuyên Laptop ThinkPad US.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const siteLogo = document.getElementById("site-logo");
+      if (!siteLogo) return;
+      const cfg = (typeof I10_CONFIG !== "undefined")
+        ? I10_CONFIG
+        : (typeof i10Config !== "undefined")
+          ? i10Config
+          : null;
+      siteLogo.src = (cfg && cfg.SITE_LOGO) ? cfg.SITE_LOGO : "/assets/i10_logo.png";
+      siteLogo.onerror = function () {
+        this.onerror = null;
+        this.src = "/assets/i10_logo.png";
+      };
+    });
+  </script>
+
+</body>
+
+</html>
